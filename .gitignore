@@ -4,3 +4,5 @@ dist
 .env.local
 ios
 .DS_Store
+
+supabase/.temp/
