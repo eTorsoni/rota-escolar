@@ -1,37 +1,83 @@
-﻿# Rota Segura Escolar — mvp-aluno04-rota-escolar
+<div align="center">
 
-MVP híbrido para registrar embarques e desembarques de alunos em transporte escolar, com localização GPS e notificação local para apoiar a comunicação com responsáveis.
+# 🚌 Rota Segura Escolar
 
-## Escopo do MVP
+**Mais tranquilidade no embarque e desembarque dos alunos.**
 
-- Cadastro e login de responsáveis/motoristas com Supabase Auth.
-- Registro de embarque ou desembarque com nome do aluno e coordenadas GPS.
-- Histórico dos registros do usuário autenticado, com link para visualizar o local no mapa e opção de exclusão.
-- Notificação local após um registro bem-sucedido.
-- Proteção dos registros por Row Level Security (RLS), isolando cada usuário.
+MVP híbrido para registrar cada etapa da rota escolar com horário, localização GPS e notificação no celular.
 
-## Telas e fluxo
+[📲 Baixar APK para Android](https://github.com/eTorsoni/rota-escolar/raw/refs/heads/main/rota-segura-escolar.apk) · [Ver código no GitHub](https://github.com/eTorsoni/rota-escolar)
 
-1. **Login/Cadastro** — autenticação por e-mail e senha.
-2. **Histórico** — listagem dos check-ins e exclusão de registros próprios.
-3. **Check-in GPS** — seleção de embarque/desembarque, nome do aluno, captura da localização e alerta local.
+</div>
+
+---
+
+## Sobre o projeto
+
+O **Rota Segura Escolar** conecta uma necessidade cotidiana a recursos móveis: responsáveis e motoristas podem registrar quando um aluno embarca ou desembarca, guardar a localização do evento e consultar o histórico depois.
+
+O projeto foi desenvolvido como MVP acadêmico de aplicativo híbrido. A interface funciona em Android com **React, Vite e Capacitor**, enquanto **Supabase Auth** cuida das contas e o banco PostgreSQL armazena os registros com políticas de segurança por usuário.
+
+## Funcionalidades
+
+- Cadastro e login com e-mail e senha; novas contas entram direto no aplicativo.
+- Check-in de embarque ou desembarque com nome do aluno, data, horário e coordenadas GPS.
+- Notificação local após o registro.
+- Histórico pessoal com link para abrir o ponto no mapa.
+- Edição e exclusão de registros próprios.
+- Row Level Security (RLS) no Supabase para separar os dados de cada conta.
+
+## Capturas do aplicativo
+
+| Cadastro e acesso | Check-in GPS |
+|:---:|:---:|
+| <img src="docs/screenshots/login-cadastro.jpeg" width="300" alt="Tela de login e cadastro do Rota Segura Escolar"> | <img src="docs/screenshots/checkin-gps.jpeg" width="300" alt="Tela para registrar embarque ou desembarque com GPS"> |
+
+| Permissão de notificação | Histórico de registros |
+|:---:|:---:|
+| <img src="docs/screenshots/permissao-notificacao.jpeg" width="300" alt="Solicitação de permissão para enviar notificações"> | <img src="docs/screenshots/historico.jpeg" width="300" alt="Histórico com aluno, evento, horário e localização no mapa"> |
+
+| Notificação de embarque |
+|:---:|
+| <img src="docs/screenshots/notificacao-enviada.jpeg" width="300" alt="Notificação local informando que o aluno embarcou"> |
+
+## Como funciona
+
+1. O responsável ou motorista cria uma conta e entra no app.
+2. Na tela **Check-in GPS**, informa o aluno e escolhe **Embarque** ou **Desembarque**.
+3. O aplicativo pede acesso à localização e registra o evento no Supabase.
+4. Uma notificação local confirma o registro; o evento aparece no **Histórico**, com opção de abrir o mapa, editar ou excluir.
 
 ## Tecnologias
 
-React, Vite, Tailwind CSS, Capacitor, Supabase Auth e Database, `@capacitor/geolocation` e `@capacitor/local-notifications`.
+- **Interface:** React, Vite e Tailwind CSS
+- **Aplicativo híbrido:** Capacitor 6
+- **Autenticação e banco:** Supabase Auth e PostgreSQL
+- **Recursos nativos:** `@capacitor/geolocation` e `@capacitor/local-notifications`
 
-## Configuração
+## Executar localmente
 
-1. Instale as dependências: `npm install`.
-2. Copie `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` com os dados do seu projeto Supabase.
-3. No Supabase, abra **SQL Editor**, execute o conteúdo de `supabase/schema.sql` e confirme que RLS está habilitada na tabela `checkins_transporte`.
-4. Inicie o app web com `npm run dev`.
+1. Instale as dependências:
 
-Nunca publique `.env` ou chaves privadas. A chave anon/publica do Supabase é usada no cliente e depende das políticas RLS para restringir o acesso.
+   ```bash
+   npm install
+   ```
+
+2. Copie `.env.example` para `.env` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` com as credenciais públicas do projeto.
+3. Execute `supabase/schema.sql` no SQL Editor do Supabase. O schema cria `checkins_transporte` e ativa políticas RLS para os registros de cada usuário.
+4. Inicie a interface web:
+
+   ```bash
+   npm run dev
+   ```
+
+Não publique `.env` nem chaves administrativas. A chave anon usada no app é pública; as políticas RLS protegem o acesso aos dados.
 
 ## Android
 
-Com o Android Studio e o SDK configurados:
+O APK de demonstração está disponível em **[Baixar Rota Segura Escolar](https://github.com/eTorsoni/rota-escolar/raw/refs/heads/main/rota-segura-escolar.apk)**.
+
+Para gerar o projeto Android localmente, com Android Studio e SDK configurados:
 
 ```bash
 npx cap add android
@@ -39,8 +85,12 @@ npm run cap:sync
 npm run cap:android
 ```
 
-Verifique as permissões de localização e notificações no manifesto Android e teste a solicitação de permissões no dispositivo. O GPS e notificações nativas não são validados apenas pelo navegador.
+Na primeira execução, permita o acesso à localização e às notificações para usar o check-in e os alertas.
 
-## Repositório
+---
 
-Nome sugerido: `mvp-aluno04-rota-escolar`. Configure o repositório remoto GitHub após autenticar o GitHub CLI (`gh auth login`) ou adicionar o remoto fornecido pela sua conta.
+<div align="center">
+
+**Projeto acadêmico · MVP Aluno 04 · Mobile II**
+
+</div>
