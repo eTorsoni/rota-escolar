@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Rota Segura Escolar</string>
+    <string name="title_activity_main">Rota Segura Escolar</string>
+    <string name="package_name">com.mvp.aluno04.rotaescolar</string>
+    <string name="custom_url_scheme">com.mvp.aluno04.rotaescolar</string>
+</resources>
